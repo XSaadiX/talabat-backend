@@ -2,6 +2,7 @@ using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Talabat.API.Common;
 using Talabat.API.Data;
+using Talabat.API.DTOs.Common;
 using Talabat.API.DTOs.MenuItems;
 using Talabat.API.Models.Entities;
 using Talabat.API.Services.Interfaces;
@@ -41,13 +42,32 @@ public class MenuService : IMenuService
             .ToListAsync();
     }
 
+    public async Task<PagedResult<MenuItemDto>> GetManagedAsync(int restaurantId, int userId, bool isAdmin, SearchQueryDto dto)
+    {
+        await CheckRestaurantAsync(restaurantId, userId, isAdmin);
+
+        var query = _db.MenuItems.AsNoTracking().Where(m => m.RestaurantId == restaurantId);
+
+        if (!string.IsNullOrWhiteSpace(dto.Search))
+        {
+            var text = dto.Search.Trim();
+            query = query.Where(m => m.Title.Contains(text));
+        }
+
+        var total = await query.CountAsync();
+        var items = await query
+            .OrderBy(m => m.Title).ThenBy(m => m.MenuItemId)
+            .Skip((dto.Page - 1) * dto.PageSize)
+            .Take(dto.PageSize)
+            .Select(ToDto)
+            .ToListAsync();
+
+        return new PagedResult<MenuItemDto>(items, dto.Page, dto.PageSize, total);
+    }
+
     public async Task<MenuItemDto> CreateAsync(int restaurantId, int userId, bool isAdmin, CreateMenuItemDto dto)
     {
-        var restaurant = await _db.Restaurants.FindAsync(restaurantId)
-            ?? throw new NotFoundException("Restaurant not found.");
-
-        if (!isAdmin && restaurant.OwnerId != userId)
-            throw new ForbiddenException("You can only manage your own restaurant.");
+        await CheckRestaurantAsync(restaurantId, userId, isAdmin);
 
         var item = new MenuItem
         {
@@ -55,7 +75,8 @@ public class MenuService : IMenuService
             Title = dto.Title.Trim(),
             Description = dto.Description?.Trim(),
             Price = dto.Price,
-            ImageUrl = dto.ImageUrl?.Trim()
+            ImageUrl = dto.ImageUrl?.Trim(),
+            IsAvailable = dto.IsAvailable
         };
 
         _db.MenuItems.Add(item);
@@ -92,6 +113,15 @@ public class MenuService : IMenuService
         {
             throw new ConflictException("This item is used in existing orders. Mark it as unavailable instead.");
         }
+    }
+
+    private async Task CheckRestaurantAsync(int restaurantId, int userId, bool isAdmin)
+    {
+        var restaurant = await _db.Restaurants.FindAsync(restaurantId)
+            ?? throw new NotFoundException("Restaurant not found.");
+
+        if (!isAdmin && restaurant.OwnerId != userId)
+            throw new ForbiddenException("You can only manage your own restaurant.");
     }
 
     private async Task<MenuItem> FindOwnedAsync(int menuItemId, int userId, bool isAdmin)

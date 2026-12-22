@@ -67,7 +67,7 @@ public class ReviewService : IReviewService
 
         var count = await reviews.CountAsync();
 
-        // Average of Review.Rating for this restaurant. Person 2 should use the same definition.
+        // Same rule as RestaurantDto.AverageRating
         var average = await reviews.AverageAsync(r => (double?)r.Rating) ?? 0;
 
         var items = await reviews

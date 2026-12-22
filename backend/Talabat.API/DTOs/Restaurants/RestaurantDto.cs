@@ -11,4 +11,7 @@ public class RestaurantDto
     public bool IsActive { get; set; }
     public double AverageRating { get; set; }
     public int ReviewsCount { get; set; }
+
+    // Photo of the first menu item that has one, used on the restaurant card
+    public string? CoverImageUrl { get; set; }
 }

@@ -60,6 +60,13 @@ public class OrderItemDto
     public decimal LineTotal { get; set; }
 }
 
+// The customer's own review, shown on the order after it is submitted
+public class OrderReviewDto
+{
+    public int Rating { get; set; }
+    public string? Comment { get; set; }
+}
+
 public class OrderDto
 {
     public int OrderId { get; set; }
@@ -74,6 +81,7 @@ public class OrderDto
     public OrderStatus Status { get; set; }
     public DateTime CreatedAt { get; set; }
     public bool HasReview { get; set; }
+    public OrderReviewDto? Review { get; set; }
     public List<OrderItemDto> Items { get; set; } = new();
 
     // An Expression (not a normal method) so EF Core turns it into SQL
@@ -93,6 +101,7 @@ public class OrderDto
         Status = o.Status,
         CreatedAt = o.CreatedAt,
         HasReview = o.Review != null,
+        Review = o.Review == null ? null : new OrderReviewDto { Rating = o.Review.Rating, Comment = o.Review.Comment },
         Items = o.OrderItems.Select(i => new OrderItemDto
         {
             OrderItemId = i.OrderItemId,

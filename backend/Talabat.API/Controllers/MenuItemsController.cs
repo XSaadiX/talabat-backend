@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Talabat.API.Common;
+using Talabat.API.DTOs.Common;
 using Talabat.API.DTOs.MenuItems;
 using Talabat.API.Extensions;
 using Talabat.API.Services.Interfaces;
@@ -17,15 +18,24 @@ public class MenuItemsController : ControllerBase
         _menuService = menuService;
     }
 
-    // GET /api/restaurants/3/menu
+    // GET /api/restaurants/3/menu   (public)
     [HttpGet("api/restaurants/{restaurantId:int}/menu")]
     public async Task<ActionResult<List<MenuItemDto>>> GetMenu(int restaurantId)
     {
         return Ok(await _menuService.GetByRestaurantAsync(restaurantId));
     }
 
-    // POST /api/restaurants/3/menu
-    [HttpPost("api/restaurants/{restaurantId:int}/menu")]
+    // GET /api/admin/restaurants/3/menu-items?search=fries&page=1&pageSize=8
+    // Management list, also works for an inactive restaurant.
+    [HttpGet("api/admin/restaurants/{restaurantId:int}/menu-items")]
+    [Authorize(Roles = Roles.AdminOrOwner)]
+    public async Task<ActionResult<PagedResult<MenuItemDto>>> GetManaged(int restaurantId, [FromQuery] SearchQueryDto query)
+    {
+        return Ok(await _menuService.GetManagedAsync(restaurantId, User.GetUserId(), User.IsAdmin(), query));
+    }
+
+    // POST /api/restaurants/3/menu-items
+    [HttpPost("api/restaurants/{restaurantId:int}/menu-items")]
     [Authorize(Roles = Roles.AdminOrOwner)]
     public async Task<ActionResult<MenuItemDto>> Create(int restaurantId, [FromBody] CreateMenuItemDto dto)
     {

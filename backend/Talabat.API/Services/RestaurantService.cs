@@ -2,6 +2,7 @@ using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Talabat.API.Common;
 using Talabat.API.Data;
+using Talabat.API.DTOs.Common;
 using Talabat.API.DTOs.Restaurants;
 using Talabat.API.Models.Entities;
 using Talabat.API.Services.Interfaces;
@@ -26,13 +27,18 @@ public class RestaurantService : IRestaurantService
         DeliveryFee = r.DeliveryFee,
         EstimatedDeliveryMinutes = r.EstimatedDeliveryMinutes,
         IsActive = r.IsActive,
-        AverageRating = r.Reviews.Any() ? r.Reviews.Average(x => x.Rating) : 0,
-        ReviewsCount = r.Reviews.Count
+        AverageRating = r.Reviews.Any() ? Math.Round(r.Reviews.Average(x => (double)x.Rating), 1) : 0,
+        ReviewsCount = r.Reviews.Count,
+        CoverImageUrl = r.MenuItems
+            .Where(m => m.ImageUrl != null && m.ImageUrl != "")
+            .OrderBy(m => m.MenuItemId)
+            .Select(m => m.ImageUrl)
+            .FirstOrDefault()
     };
 
-    public async Task<List<RestaurantDto>> GetActiveAsync(RestaurantFilterDto filter)
+    public async Task<PagedResult<RestaurantDto>> GetActiveAsync(RestaurantFilterDto filter)
     {
-        var query = _db.Restaurants.Where(r => r.IsActive);
+        var query = _db.Restaurants.AsNoTracking().Where(r => r.IsActive);
 
         if (!string.IsNullOrWhiteSpace(filter.Search))
         {
@@ -55,19 +61,27 @@ public class RestaurantService : IRestaurantService
         if (filter.MinRating.HasValue)
         {
             var minRating = filter.MinRating.Value;
-            query = query.Where(r => r.Reviews.Any() && r.Reviews.Average(x => x.Rating) >= minRating);
+            query = query.Where(r => r.Reviews.Any() && r.Reviews.Average(x => (double)x.Rating) >= minRating);
         }
 
-        return await query.OrderBy(r => r.Name).Select(ToDto).ToListAsync();
+        return await PageAsync(query, filter.Page, filter.PageSize);
     }
 
-    public async Task<List<RestaurantDto>> GetMineAsync(int ownerId)
+    public async Task<PagedResult<RestaurantDto>> GetManagedAsync(int userId, bool isAdmin, SearchQueryDto dto)
     {
-        return await _db.Restaurants
-            .Where(r => r.OwnerId == ownerId)
-            .OrderBy(r => r.Name)
-            .Select(ToDto)
-            .ToListAsync();
+        var query = _db.Restaurants.AsNoTracking().AsQueryable();
+
+        // An owner only manages their own restaurants
+        if (!isAdmin)
+            query = query.Where(r => r.OwnerId == userId);
+
+        if (!string.IsNullOrWhiteSpace(dto.Search))
+        {
+            var text = dto.Search.Trim();
+            query = query.Where(r => r.Name.Contains(text) || r.CuisineCategory.Contains(text));
+        }
+
+        return await PageAsync(query, dto.Page, dto.PageSize);
     }
 
     public async Task<RestaurantDto> GetByIdAsync(int id)
@@ -88,7 +102,8 @@ public class RestaurantService : IRestaurantService
             Name = dto.Name.Trim(),
             CuisineCategory = dto.CuisineCategory.Trim(),
             DeliveryFee = dto.DeliveryFee,
-            EstimatedDeliveryMinutes = dto.EstimatedDeliveryMinutes
+            EstimatedDeliveryMinutes = dto.EstimatedDeliveryMinutes,
+            IsActive = dto.IsActive
         };
 
         _db.Restaurants.Add(restaurant);
@@ -111,6 +126,16 @@ public class RestaurantService : IRestaurantService
         return await GetDtoAsync(id);
     }
 
+    public async Task<RestaurantDto> SetActiveAsync(int id, int userId, bool isAdmin, bool isActive)
+    {
+        var restaurant = await FindOwnedAsync(id, userId, isAdmin);
+
+        restaurant.IsActive = isActive;
+        await _db.SaveChangesAsync();
+
+        return await GetDtoAsync(id);
+    }
+
     public async Task DeleteAsync(int id, int userId, bool isAdmin)
     {
         var restaurant = await FindOwnedAsync(id, userId, isAdmin);
@@ -118,6 +143,19 @@ public class RestaurantService : IRestaurantService
         // soft delete, orders and reviews still point to this restaurant
         restaurant.IsActive = false;
         await _db.SaveChangesAsync();
+    }
+
+    private static async Task<PagedResult<RestaurantDto>> PageAsync(IQueryable<Restaurant> query, int page, int pageSize)
+    {
+        var total = await query.CountAsync();
+        var items = await query
+            .OrderBy(r => r.Name).ThenBy(r => r.RestaurantId)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(ToDto)
+            .ToListAsync();
+
+        return new PagedResult<RestaurantDto>(items, page, pageSize, total);
     }
 
     private async Task<Restaurant> FindOwnedAsync(int id, int userId, bool isAdmin)

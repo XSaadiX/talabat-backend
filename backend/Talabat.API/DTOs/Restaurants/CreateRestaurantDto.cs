@@ -15,4 +15,6 @@ public class CreateRestaurantDto
 
     [Range(1, 300)]
     public int EstimatedDeliveryMinutes { get; set; }
+
+    public bool IsActive { get; set; } = true;
 }

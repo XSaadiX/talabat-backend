@@ -15,4 +15,6 @@ public class CreateMenuItemDto
 
     [MaxLength(500)]
     public string? ImageUrl { get; set; }
+
+    public bool IsAvailable { get; set; } = true;
 }
