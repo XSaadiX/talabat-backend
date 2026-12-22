@@ -1,0 +1,82 @@
+/* Brand colour on top of Bootstrap */
+:root {
+  --brand: #d94800;
+  --brand-dark: #b53c00;
+  --bs-primary: var(--brand);
+  --bs-primary-rgb: 217, 72, 0;
+  --bs-body-bg: #f8f7f5;
+  --bs-body-bg-rgb: 248, 247, 245;
+  --bs-link-color-rgb: 192, 64, 0;
+  --bs-link-hover-color-rgb: 140, 46, 0;
+}
+
+.bg-brand { background-color: var(--brand); }
+
+.btn-primary {
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand);
+  --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+}
+
+.nav-pills { --bs-nav-pills-link-active-bg: var(--brand); }
+
+.navbar-dark { --bs-navbar-color: rgba(255, 255, 255, 0.9); }
+.navbar .nav-link.active { font-weight: 600; text-decoration: underline; text-underline-offset: 0.35em; }
+
+.toast-stack { z-index: 2000; }
+.narrow { max-width: 820px; }
+
+/* Photos */
+.restaurant-photo { height: 170px; object-fit: cover; }
+.menu-photo { width: 96px; height: 96px; flex-shrink: 0; object-fit: cover; }
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f3e4db;
+  color: var(--brand-dark);
+  font-size: 2rem;
+  font-weight: 700;
+}
+.cart-thumb { width: 64px; height: 64px; object-fit: cover; }
+.table-thumb { width: 48px; height: 48px; object-fit: cover; }
+.menu-preview-img { width: 120px; height: 120px; object-fit: cover; }
+
+/* Restaurants and menu */
+.restaurant-card { transition: border-color 150ms; }
+.restaurant-card:hover { border-color: var(--brand); }
+.menu-unavailable { opacity: 0.6; }
+
+/* Cart */
+.cart-row + .cart-row { border-top: 1px solid var(--bs-border-color); }
+.cart-line-total { min-width: 100px; }
+.qty-input { max-width: 3.5rem; text-align: center; }
+.sticky-summary { position: sticky; top: 5rem; }
+
+/* Orders and reviews */
+.order-progress-bar { height: 6px; border-radius: 3px; background-color: #e4e0db; margin-bottom: 0.25rem; }
+.order-progress-bar.done { background-color: var(--brand); }
+.text-star { color: #b87900; }
+.star-btn { background: none; border: 0; padding: 0 2px; font-size: 1.7rem; line-height: 1; color: #cfcab9; }
+.star-btn.on { color: #e0a100; }
+.star-btn.read-only { font-size: 1.1rem; cursor: default; padding: 0; }
+.star-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Management charts */
+.chart-svg { max-width: 640px; }
+.chart-bar { fill: var(--brand); }
+.chart-label { font-size: 13px; fill: #495057; }
