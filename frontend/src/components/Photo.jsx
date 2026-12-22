@@ -7,5 +7,5 @@ export default function Photo({ src, name, className }) {
   if (!src || failed) {
     return <div className={`photo-placeholder ${className}`} aria-hidden="true">{name.charAt(0)}</div>;
   }
-  return <img src={src} alt={name} className={className} loading="lazy" onError={() => setFailed(true)} />;
+  return <img src={src} alt={name} className={className} onError={() => setFailed(true)} />;
 }

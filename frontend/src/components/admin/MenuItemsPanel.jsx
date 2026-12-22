@@ -121,7 +121,7 @@ export default function MenuItemsPanel({ restaurant, onBack }) {
       </div>
 
       <div className="mb-3 col-md-6 px-0">
-        <SearchBox placeholder="Search menu items..." onSearch={handleSearch} />
+        <SearchBox initialText={search} placeholder="Search menu items..." onSearch={handleSearch} />
       </div>
 
       <div className="card shadow-sm">

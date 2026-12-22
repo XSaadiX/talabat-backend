@@ -126,7 +126,7 @@ export default function AdminRestaurantsPage() {
       </div>
 
       <div className="mb-3 col-md-6 px-0">
-        <SearchBox placeholder="Search by name or cuisine..." onSearch={handleSearch} />
+        <SearchBox initialText={search} placeholder="Search by name or cuisine..." onSearch={handleSearch} />
       </div>
 
       <div className="card shadow-sm">

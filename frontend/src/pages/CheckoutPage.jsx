@@ -60,7 +60,10 @@ export default function CheckoutPage() {
                   rows={3}
                   className={`form-control ${fieldError ? "is-invalid" : ""}`}
                   value={address}
-                  onChange={(e) => setAddress(e.target.value)}
+                  onChange={(e) => {
+                    setAddress(e.target.value);
+                    setFieldError("");
+                  }}
                   placeholder="e.g. 12 Tahrir St, Building 4, Floor 3, Apt 8, Dokki, Giza"
                 />
                 {fieldError && <div className="invalid-feedback">{fieldError}</div>}

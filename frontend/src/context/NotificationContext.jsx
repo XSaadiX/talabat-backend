@@ -39,7 +39,7 @@ export function NotificationProvider({ children }) {
   return (
     <NotificationContext.Provider value={{ notify }}>
       {children}
-      <div className="toast-stack position-fixed top-0 end-0 p-3">
+      <div className="toast-stack position-fixed bottom-0 end-0 p-3">
         {toasts.map((toast) => (
           <div
             key={toast.id}

@@ -73,7 +73,7 @@ export default function AdminDashboardPage() {
           <StatCard label="Total orders" value={stats.totalOrders} />
         </div>
         <div className="col-6 col-lg-3">
-          <StatCard label="Pending orders" value={stats.pendingOrders} accent="text-warning" />
+          <StatCard label="Pending orders" value={stats.pendingOrders} accent="text-primary" />
         </div>
         <div className="col-6 col-lg-3">
           <StatCard label="Active restaurants" value={stats.activeRestaurants} />

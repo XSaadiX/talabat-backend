@@ -1,8 +1,8 @@
 import { useState } from "react";
 
 // Search is sent to the server when the user presses Enter / Search (server-side search).
-export default function SearchBox({ placeholder, onSearch }) {
-  const [text, setText] = useState("");
+export default function SearchBox({ placeholder, initialText = "", onSearch }) {
+  const [text, setText] = useState(initialText);
 
   const handleSubmit = (e) => {
     e.preventDefault();

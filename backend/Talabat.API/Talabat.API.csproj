@@ -22,6 +22,9 @@
     <!-- Password hashing -->
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.*" />
 
+    <!-- Used by SqlClient. Named here to get the patched version -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.*" />
+
     <!-- Swagger UI (Lab 7). Version 10 is the one that supports .NET 10 -->
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.*" />
   </ItemGroup>

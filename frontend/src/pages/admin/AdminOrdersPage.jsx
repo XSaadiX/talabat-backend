@@ -89,7 +89,7 @@ export default function AdminOrdersPage() {
           <StatCard label="Total orders" value={stats ? stats.totalOrders : "—"} />
         </div>
         <div className="col-sm-4">
-          <StatCard label="Awaiting action" value={stats ? stats.pendingOrders : "—"} accent="text-warning" />
+          <StatCard label="Awaiting action" value={stats ? stats.pendingOrders : "—"} accent="text-primary" />
         </div>
       </div>
 
