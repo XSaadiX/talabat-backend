@@ -1,6 +1,5 @@
 namespace Talabat.API.Common;
 
-// Bound from the "Jwt" section of appsettings.json
 public class JwtSettings
 {
     public string Key { get; set; } = string.Empty;      // secret signing key, at least 32 characters

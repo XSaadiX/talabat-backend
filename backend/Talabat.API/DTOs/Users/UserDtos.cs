@@ -4,7 +4,6 @@ using Talabat.API.Models.Enums;
 
 namespace Talabat.API.DTOs.Users;
 
-// What the API sends back about a user. PasswordHash is never included.
 public class UserDto
 {
     public int UserId { get; set; }
@@ -25,7 +24,6 @@ public class UserDto
     };
 }
 
-// Query string for GET /api/users?search=ali&role=Customer&page=1&pageSize=10
 public class UserQueryDto
 {
     public string? Search { get; set; }

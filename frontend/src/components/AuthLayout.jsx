@@ -1,4 +1,3 @@
-// Shared frame for login and sign up: form on the left, brand panel on the right
 export default function AuthLayout({ children }) {
   return (
     <div className="auth-page">

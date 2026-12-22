@@ -151,8 +151,6 @@ public class OrderService : IOrderService
         return await LoadDtoAsync(orderId);
     }
 
-    // ---------- helpers ----------
-
     private async Task<OrderDto> LoadDtoAsync(int orderId)
     {
         return await _db.Orders.AsNoTracking()

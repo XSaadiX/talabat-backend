@@ -3,8 +3,6 @@ using Talabat.API.DTOs.Users;
 
 namespace Talabat.API.DTOs.Auth;
 
-// [ApiController] checks these attributes automatically and returns 400 with the errors.
-
 public class RegisterDto
 {
     [Required, StringLength(100, MinimumLength = 2)]

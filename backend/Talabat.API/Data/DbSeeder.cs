@@ -23,7 +23,6 @@ public static class DbSeeder
             await SeedRestaurantsAsync(db, password);
     }
 
-    // One account per role
     private static async Task SeedUsersAsync(AppDbContext db, string password)
     {
         var hash = BCrypt.Net.BCrypt.HashPassword(password);
@@ -99,8 +98,6 @@ public static class DbSeeder
 
         await db.SaveChangesAsync();
     }
-
-    // ---------- helpers ----------
 
     private static async Task<User> FindOrAddUserAsync(AppDbContext db, string email, string name, UserRole role, string hash)
     {

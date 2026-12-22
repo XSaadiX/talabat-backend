@@ -1,4 +1,3 @@
-// Dependency-free horizontal bar chart. Sizes are SVG attributes (not inline styles).
 const LABEL_WIDTH = 150;
 const BAR_MAX = 360;
 const ROW_HEIGHT = 36;

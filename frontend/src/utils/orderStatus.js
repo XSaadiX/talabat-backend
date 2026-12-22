@@ -6,7 +6,6 @@ export const OrderStatus = {
   Cancelled: "Cancelled",
 };
 
-// The normal order of an order, used by the tracker
 export const STATUS_FLOW = [
   OrderStatus.Pending,
   OrderStatus.Preparing,

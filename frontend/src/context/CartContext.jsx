@@ -72,7 +72,6 @@ export function CartProvider({ children }) {
   const value = {
     ...state,
     ...totals,
-    // addItem({ restaurantId, name, deliveryFee }, { menuItemId, title, price, imageUrl }, 1)
     addItem: (restaurant, item, quantity = 1) =>
       dispatch({ type: "ADD", payload: { restaurant, item, quantity } }),
     setQuantity: (menuItemId, quantity) =>

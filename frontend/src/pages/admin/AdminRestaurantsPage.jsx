@@ -25,7 +25,6 @@ export default function AdminRestaurantsPage() {
   const [loading, setLoading] = useState(true);
   const [reloadKey, setReloadKey] = useState(0); // change it to fetch again
 
-  // Which screen is shown: "list" | "form" | "menu"
   const [view, setView] = useState("list");
   const [selected, setSelected] = useState(null); // restaurant being edited / whose menu is open
 
@@ -100,7 +99,6 @@ export default function AdminRestaurantsPage() {
     }
   };
 
-  // ---- Screen 2: add / edit form ----
   if (view === "form") {
     return (
       <div className="col-lg-8 px-0">
@@ -110,12 +108,10 @@ export default function AdminRestaurantsPage() {
     );
   }
 
-  // ---- Screen 3: menu of one restaurant ----
   if (view === "menu") {
     return <MenuItemsPanel restaurant={selected} onBack={() => setView("list")} />;
   }
 
-  // ---- Screen 1: list ----
   return (
     <>
       <div className="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-3">

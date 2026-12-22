@@ -11,7 +11,6 @@ export default function AdminDashboardPage() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Runs once when the page appears.
   useEffect(() => {
     const loadStats = async () => {
       try {
@@ -26,7 +25,6 @@ export default function AdminDashboardPage() {
     loadStats();
   }, [notify]);
 
-  // useMemo: only recalculated when `stats` changes.
   const statusData = useMemo(() => {
     if (!stats) return [];
     return [...STATUS_FLOW, OrderStatus.Cancelled].map((status) => ({
@@ -43,7 +41,6 @@ export default function AdminDashboardPage() {
     }));
   }, [stats]);
 
-  // reduce(): find the restaurant with the highest revenue.
   const topRestaurant = useMemo(() => {
     if (!stats || stats.revenueByRestaurant.length === 0) return null;
     return stats.revenueByRestaurant.reduce((best, r) => (r.revenue > best.revenue ? r : best));

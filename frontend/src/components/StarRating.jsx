@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-// Interactive 1-5 star input (value / onChange) or read-only display (readOnly)
 export default function StarRating({ value = 0, onChange, readOnly = false }) {
   const [hover, setHover] = useState(0);
   const shown = hover || value;

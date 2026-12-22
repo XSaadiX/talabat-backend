@@ -81,8 +81,6 @@ public class AuthService : IAuthService
         await _db.SaveChangesAsync();
     }
 
-    // ---------- helpers ----------
-
     private AuthResponseDto BuildAuthResponse(User user)
     {
         var (token, expiresAt) = _tokenService.GenerateAccessToken(user);

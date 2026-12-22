@@ -14,7 +14,6 @@ import { formatPrice } from "../../utils/format";
 
 const PAGE_SIZE = 8;
 
-// Menu management for ONE restaurant (the restaurant comes in as a prop).
 export default function MenuItemsPanel({ restaurant, onBack }) {
   const { notify } = useNotification();
 
@@ -94,7 +93,6 @@ export default function MenuItemsPanel({ restaurant, onBack }) {
     }
   };
 
-  // ---- Add / edit form view ----
   if (showForm) {
     return (
       <div className="col-lg-8 px-0">
@@ -104,7 +102,6 @@ export default function MenuItemsPanel({ restaurant, onBack }) {
     );
   }
 
-  // ---- List view ----
   return (
     <>
       <button type="button" className="btn btn-link px-0 mb-2" onClick={onBack}>

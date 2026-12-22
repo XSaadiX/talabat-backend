@@ -32,7 +32,6 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // ---------- Users ----------
         modelBuilder.Entity<User>(e =>
         {
             e.Property(u => u.FullName).HasMaxLength(100).IsRequired();
@@ -43,7 +42,6 @@ public class AppDbContext : DbContext
             e.Property(u => u.Role).HasConversion<string>().HasMaxLength(20); // stored as "Admin", not 2
         });
 
-        // ---------- Restaurants ----------
         modelBuilder.Entity<Restaurant>(e =>
         {
             e.Property(r => r.Name).HasMaxLength(150).IsRequired();
@@ -58,7 +56,6 @@ public class AppDbContext : DbContext
              .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // ---------- MenuItems ----------
         modelBuilder.Entity<MenuItem>(e =>
         {
             e.Property(m => m.Title).HasMaxLength(150).IsRequired();
@@ -72,7 +69,6 @@ public class AppDbContext : DbContext
              .OnDelete(DeleteBehavior.Cascade);
         });
 
-        // ---------- Orders ----------
         modelBuilder.Entity<Order>(e =>
         {
             e.Property(o => o.TotalPrice).HasPrecision(10, 2);
@@ -91,7 +87,6 @@ public class AppDbContext : DbContext
              .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // ---------- OrderItems ----------
         modelBuilder.Entity<OrderItem>(e =>
         {
             e.Property(i => i.UnitPrice).HasPrecision(10, 2);
@@ -108,13 +103,11 @@ public class AppDbContext : DbContext
              .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // ---------- Reviews ----------
         modelBuilder.Entity<Review>(e =>
         {
             e.Property(r => r.Comment).HasMaxLength(1000);
             e.ToTable(t => t.HasCheckConstraint("CK_Review_Rating", "[Rating] BETWEEN 1 AND 5"));
 
-            // One review per order
             e.HasIndex(r => r.OrderId).IsUnique();
             e.HasOne(r => r.Order)
              .WithOne(o => o.Review)

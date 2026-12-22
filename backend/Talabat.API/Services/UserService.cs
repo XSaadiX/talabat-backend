@@ -8,8 +8,6 @@ using Talabat.API.Services.Interfaces;
 
 namespace Talabat.API.Services;
 
-// Admin-only user management: list users, view one, change a role
-// (for example, promote a Customer to RestaurantOwner).
 public class UserService : IUserService
 {
     private readonly AppDbContext _db;
@@ -32,7 +30,6 @@ public class UserService : IUserService
         if (query.Role.HasValue)
             users = users.Where(u => u.Role == query.Role.Value);
 
-        // Count first, then fetch one page: both run in SQL, not in memory
         var total = await users.CountAsync();
         var items = await users
             .OrderByDescending(u => u.CreatedAt)

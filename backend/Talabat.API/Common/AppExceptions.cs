@@ -1,10 +1,5 @@
 namespace Talabat.API.Common;
 
-// Throw these from any service. AppExceptionHandler turns them into a clean JSON
-// error with the right status code, so controllers don't need try/catch.
-//
-//   throw new NotFoundException("Restaurant not found");
-//   throw new ForbiddenException("You do not own this restaurant");
 public class AppException : Exception
 {
     public int StatusCode { get; }

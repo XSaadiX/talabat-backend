@@ -9,7 +9,6 @@ using Talabat.API.Services.Interfaces;
 
 namespace Talabat.API.Services;
 
-// Builds the JWT, following the steps from Lab 7 (slide 30)
 public class TokenService : ITokenService
 {
     private readonly JwtSettings _jwt;
@@ -21,7 +20,6 @@ public class TokenService : ITokenService
 
     public (string Token, DateTime ExpiresAt) GenerateAccessToken(User user)
     {
-        // 1. Claims: the user info stored inside the token (readable, but signed)
         var claims = new List<Claim>
         {
             new(JwtRegisteredClaimNames.Sub, user.UserId.ToString()),
@@ -31,11 +29,9 @@ public class TokenService : ITokenService
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()) // unique token id
         };
 
-        // 2. Signing credentials from the secret key (HMAC-SHA256)
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
-        // 3. Token descriptor: who issued it, who it is for, when it expires
         var expiresAt = DateTime.UtcNow.AddMinutes(_jwt.ExpiryMinutes);
         var descriptor = new SecurityTokenDescriptor
         {
@@ -46,7 +42,6 @@ public class TokenService : ITokenService
             SigningCredentials = credentials
         };
 
-        // 4. Create and serialize: header.payload.signature
         var handler = new JwtSecurityTokenHandler();
         var token = handler.CreateToken(descriptor);
         return (handler.WriteToken(token), expiresAt);

@@ -1,6 +1,5 @@
 import api from "./client";
 
-// data: { restaurantId, deliveryAddress, items: [{ menuItemId, quantity }] }
 export const placeOrder = (data) => api.post("/orders", data).then((r) => r.data);
 
 export const getMyOrders = (page, pageSize) =>

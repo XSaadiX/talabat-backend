@@ -1,4 +1,3 @@
-// Reusable Bootstrap form field: label + input/textarea/checkbox + validation message.
 export default function FormField({
   label,
   name,

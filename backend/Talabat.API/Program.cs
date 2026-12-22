@@ -13,17 +13,12 @@ using Talabat.API.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ---------------- Services ----------------
-
-// Controllers; enums go out as text ("Pending") instead of numbers (0)
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
-// Database
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// JWT settings + authentication (Lab 7, step 3)
 var jwtSection = builder.Configuration.GetSection("Jwt");
 builder.Services.Configure<JwtSettings>(jwtSection);
 var jwt = jwtSection.Get<JwtSettings>()
@@ -50,7 +45,6 @@ builder.Services
     });
 builder.Services.AddAuthorization();
 
-// Our services (dependency injection)
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
@@ -70,7 +64,6 @@ builder.Services.AddCors(options =>
     options.AddPolicy("Frontend", policy =>
         policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod()));
 
-// Login brute-force protection: 5 attempts per minute per IP (Lab 7, slide 36)
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -85,8 +78,6 @@ builder.Services.AddRateLimiter(options =>
             }));
 });
 
-// Swagger with an "Authorize" button for pasting the JWT
-// (Swashbuckle 10 syntax, the version that supports .NET 10)
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -110,7 +101,6 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
-// ---------------- Database: apply migrations + seed demo users ----------------
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -118,7 +108,6 @@ using (var scope = app.Services.CreateScope())
     await DbSeeder.SeedAsync(db, app.Configuration);
 }
 
-// ---------------- Middleware pipeline (order matters) ----------------
 app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())

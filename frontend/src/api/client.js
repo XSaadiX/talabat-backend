@@ -3,7 +3,6 @@ import { getErrorMessages, getFieldErrors } from "../utils/errors";
 
 const api = axios.create({ baseURL: import.meta.env.VITE_API_BASE_URL });
 
-// Send the JWT with every request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) config.headers.Authorization = `Bearer ${token}`;

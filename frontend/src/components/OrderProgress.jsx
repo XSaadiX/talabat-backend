@@ -1,6 +1,5 @@
 import { OrderStatus, STATUS_FLOW, STATUS_LABELS } from "../utils/orderStatus";
 
-// Shows how far the order got: Pending, Preparing, Out for delivery, Delivered
 export default function OrderProgress({ status }) {
   if (status === OrderStatus.Cancelled) {
     return <p className="small text-muted mb-0">This order was cancelled.</p>;

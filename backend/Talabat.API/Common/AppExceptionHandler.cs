@@ -2,9 +2,6 @@ using Microsoft.AspNetCore.Diagnostics;
 
 namespace Talabat.API.Common;
 
-// Middleware piece that catches AppException and writes a ProblemDetails response:
-// { "status": 404, "title": "Restaurant not found" }
-// Any other exception falls through to the default 500 response.
 public class AppExceptionHandler : IExceptionHandler
 {
     private readonly IProblemDetailsService _problemDetails;

@@ -5,8 +5,6 @@ using Talabat.API.Models.Enums;
 
 namespace Talabat.API.DTOs.Orders;
 
-// ---------- Requests ----------
-
 public class CreateOrderItemDto
 {
     [Range(1, int.MaxValue)]
@@ -48,8 +46,6 @@ public class UpdateOrderStatusDto
     public OrderStatus? Status { get; set; }
 }
 
-// ---------- Responses ----------
-
 public class OrderItemDto
 {
     public int OrderItemId { get; set; }
@@ -60,7 +56,6 @@ public class OrderItemDto
     public decimal LineTotal { get; set; }
 }
 
-// The customer's own review, shown on the order after it is submitted
 public class OrderReviewDto
 {
     public int Rating { get; set; }

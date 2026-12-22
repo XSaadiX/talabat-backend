@@ -7,7 +7,6 @@ using Talabat.API.Services.Interfaces;
 
 namespace Talabat.API.Controllers;
 
-// No route on the class: the two routes below live under different prefixes
 [ApiController]
 public class ReviewsController : ControllerBase
 {
@@ -28,7 +27,6 @@ public class ReviewsController : ControllerBase
     }
 
     // POST /api/reviews   body: { "orderId": 5, "rating": 5, "comment": "Great food" }
-    // Used by the customer frontend. Same rules as the route above.
     [HttpPost("api/reviews")]
     [Authorize(Roles = Roles.Customer)]
     public async Task<ActionResult<ReviewDto>> CreateReviewFromBody([FromBody] CreateReviewForOrderDto dto)

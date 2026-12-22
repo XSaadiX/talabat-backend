@@ -8,8 +8,6 @@ using Talabat.API.Services.Interfaces;
 
 namespace Talabat.API.Controllers;
 
-// Every endpoint here needs a valid token AND the Admin role:
-// no token -> 401 Unauthorized, wrong role -> 403 Forbidden
 [ApiController]
 [Route("api/users")]
 [Authorize(Roles = Roles.Admin)]

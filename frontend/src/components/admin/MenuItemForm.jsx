@@ -25,7 +25,6 @@ function validate(form) {
   return errors;
 }
 
-// Used for both "Add" (menuItem = null) and "Edit" (menuItem = the row to edit).
 export default function MenuItemForm({ menuItem, onSave, onCancel }) {
   const [form, setForm] = useState(menuItem ? { ...EMPTY_FORM, ...menuItem } : EMPTY_FORM);
   const [errors, setErrors] = useState({});

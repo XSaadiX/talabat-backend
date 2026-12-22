@@ -6,7 +6,6 @@ const LINKS = [
   { to: "/admin/orders", label: "Orders & Revenue" },
 ];
 
-// Side menu + the current management page (<Outlet />)
 export default function AdminLayout() {
   return (
     <div className="container-fluid flex-grow-1 d-flex flex-column">

@@ -4,13 +4,6 @@ using Talabat.API.Common;
 
 namespace Talabat.API.Extensions;
 
-// Read the logged-in user from the JWT inside any controller:
-//
-//   var userId = User.GetUserId();
-//   if (User.IsAdmin()) { ... }
-//
-// Never take the user id from the request body or URL for "my" data:
-// always use User.GetUserId(), which comes from the signed token.
 public static class ClaimsPrincipalExtensions
 {
     public static int GetUserId(this ClaimsPrincipal user)

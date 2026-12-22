@@ -10,7 +10,6 @@ import { OrderStatus, STATUS_LABELS } from "../../utils/orderStatus";
 const PAGE_SIZE = 10;
 const REFRESH_EVERY_MS = 10000;
 
-// The only moves an admin can make.
 const NEXT_STATUS = {
   [OrderStatus.Pending]: OrderStatus.Preparing,
   [OrderStatus.Preparing]: OrderStatus.OutForDelivery,
@@ -30,8 +29,6 @@ export default function AdminOrdersPage() {
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
 
-  // Loads on first render and whenever the page / filter changes.
-  // setInterval refreshes the list every 10s so new orders show up.
   useEffect(() => {
     const loadOrders = async (showSpinner) => {
       if (showSpinner) setLoading(true);
@@ -59,7 +56,6 @@ export default function AdminOrdersPage() {
     try {
       await updateOrderStatus(order.orderId, next);
       notify("success", `Order #${order.orderId} is now ${STATUS_LABELS[next]}`);
-      // update only that order in the list
       setOrders(orders.map((o) => (o.orderId === order.orderId ? { ...o, status: next } : o)));
     } catch (error) {
       notify("error", error.message);

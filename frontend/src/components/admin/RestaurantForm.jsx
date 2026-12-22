@@ -9,7 +9,6 @@ const EMPTY_FORM = {
   isActive: true,
 };
 
-// Returns an object that only contains the fields that have a problem.
 function validate(form) {
   const errors = {};
   if (!form.name.trim()) errors.name = "Name is required";
@@ -27,7 +26,6 @@ function validate(form) {
   return errors;
 }
 
-// Used for both "Add" (restaurant = null) and "Edit" (restaurant = the row to edit).
 export default function RestaurantForm({ restaurant, onSave, onCancel }) {
   const [form, setForm] = useState(restaurant ? { ...EMPTY_FORM, ...restaurant } : EMPTY_FORM);
   const [errors, setErrors] = useState({});

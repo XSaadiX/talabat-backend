@@ -1,10 +1,5 @@
 namespace Talabat.API.DTOs.Common;
 
-// Standard shape for every paginated list in the API (server-side pagination is required).
-//
-//   var total = await query.CountAsync();
-//   var items = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
-//   return new PagedResult<RestaurantDto>(items, page, pageSize, total);
 public class PagedResult<T>
 {
     public IReadOnlyList<T> Items { get; }
