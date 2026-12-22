@@ -19,7 +19,7 @@ public class StatisticsController : ControllerBase
         _statisticsService = statisticsService;
     }
 
-    // GET /api/admin/stats   (route used by the admin frontend)
+    // GET /api/admin/stats
     [HttpGet("/api/admin/stats")]
     public async Task<ActionResult<DashboardStatsDto>> GetDashboard()
     {

@@ -46,7 +46,7 @@ public class OrdersController : ControllerBase
 
     // GET /api/orders?status=Pending&restaurantId=1&page=1&pageSize=10   (incoming orders)
     [HttpGet]
-    [HttpGet("/api/admin/orders")]   // same list, route used by the admin frontend
+    [HttpGet("/api/admin/orders")]
     [Authorize(Roles = Roles.AdminOrOwner)]
     public async Task<ActionResult<PagedResult<OrderDto>>> GetIncomingOrders([FromQuery] OrderQueryDto query)
     {
@@ -63,7 +63,7 @@ public class OrdersController : ControllerBase
 
     // PUT /api/orders/5/status   body: { "status": "Preparing" }
     [HttpPut("{id:int}/status")]
-    [HttpPatch("{id:int}/status")]   // used by the admin frontend
+    [HttpPatch("{id:int}/status")]
     [Authorize(Roles = Roles.AdminOrOwner)]
     public async Task<ActionResult<OrderDto>> UpdateStatus(int id, [FromBody] UpdateOrderStatusDto dto)
     {

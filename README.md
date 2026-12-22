@@ -1,45 +1,36 @@
-# Talabat: food ordering and delivery
+# Talabat backend
 
-Web Engineering project. Guests browse restaurants and menus, customers order and track their food, and restaurant owners and admins manage restaurants, menus and orders.
+ASP.NET Core API of the Talabat food ordering project. Guests browse restaurants and menus, customers order and track their food, and restaurant owners and admins manage restaurants, menus and orders.
 
-![Restaurants page](docs/screenshots/01-restaurants.png)
+The website is a separate repository: [talabat-frontend](https://github.com/XSaadiX/talabat-frontend). The two only talk over HTTP and JSON.
 
 - [Project report](docs/Talabat_Project_Report.pdf)
 - [Database diagram (ERD)](docs/erd.png)
 
 ## Tech stack
 
-| Part | Technology | Packages |
-|---|---|---|
-| Backend | ASP.NET Core 10 Web API, C# | EF Core 10 (SQL Server), JwtBearer, BCrypt.Net-Next, Swashbuckle |
-| Database | SQL Server (Express is enough) | Code-first migrations |
-| Frontend | React 18, Vite | React Router, Axios, Bootstrap 5 |
-
-`backend/` and `frontend/` do not share any code. They only talk over HTTP and JSON.
+| Technology | Used for |
+|---|---|
+| ASP.NET Core 10 Web API, C# | REST API |
+| Entity Framework Core 10 | Code-first migrations and queries |
+| SQL Server (Express is enough) | Database |
+| JwtBearer | Login tokens and roles |
+| BCrypt.Net-Next | Password hashing |
+| Swashbuckle | Swagger page |
 
 ## Setup
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), SQL Server Express and Node.js 20 or newer.
-
-**1. Backend** (http://localhost:5265, all endpoints are listed at `/swagger`)
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and SQL Server Express.
 
 ```bash
-cd backend/Talabat.API
+git clone https://github.com/XSaadiX/talabat-backend.git
+cd talabat-backend/Talabat.API
 dotnet run
 ```
 
-The first run creates the database, applies the migrations and adds demo data.
+The API runs on http://localhost:5265 and all endpoints are listed at http://localhost:5265/swagger. The first run creates the database, applies the migrations and adds demo data.
 
-**2. Frontend** (http://localhost:5173)
-
-```bash
-cd frontend
-npm install
-cp .env.example .env      # Windows: copy .env.example .env
-npm run dev
-```
-
-### Demo accounts
+## Demo accounts
 
 The password for all of them is `Talabat@123`.
 
@@ -51,7 +42,7 @@ The password for all of them is `Talabat@123`.
 
 ## Configuration
 
-Backend, in `backend/Talabat.API/appsettings.json`:
+In `Talabat.API/appsettings.json`:
 
 | Setting | Meaning |
 |---|---|
@@ -60,12 +51,6 @@ Backend, in `backend/Talabat.API/appsettings.json`:
 | `Jwt:ExpiryMinutes` | How long a login lasts |
 | `Cors:AllowedOrigins` | Addresses the frontend may run on |
 | `Seed:DefaultPassword` | In `appsettings.Development.json`. Password of the demo accounts. Remove it to turn demo data off |
-
-Frontend, in `frontend/.env`:
-
-| Setting | Meaning |
-|---|---|
-| `VITE_API_BASE_URL` | Address of the API, for example `http://localhost:5265/api` |
 
 ## Roles
 
