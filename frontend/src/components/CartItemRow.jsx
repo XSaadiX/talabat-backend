@@ -1,7 +1,5 @@
-import { useCart } from "../context/CartContext";
+import { MAX_QUANTITY, useCart } from "../context/CartContext";
 import { formatPrice } from "../utils/format";
-
-const MAX_QUANTITY = 50; // same limit as the API
 
 export default function CartItemRow({ item }) {
   const { setQuantity, removeItem } = useCart();

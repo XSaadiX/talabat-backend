@@ -33,7 +33,8 @@ export default function RegisterPage() {
     setBusy(true);
     try {
       await register({ fullName: form.fullName.trim(), email: form.email.trim(), password: form.password });
-      navigate(location.state?.from?.pathname || "/", { replace: true });
+      const from = location.state?.from?.pathname || "/";
+      navigate(from.startsWith("/admin") ? "/" : from, { replace: true });
     } catch (err) {
       setErrors([err.message]);
       setBadFields(Object.keys(err.fieldErrors || {}));

@@ -37,7 +37,14 @@ public class AuthService : IAuthService
         };
 
         _db.Users.Add(user);
-        await _db.SaveChangesAsync();
+        try
+        {
+            await _db.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            throw new ConflictException("This email is already registered."); // two sign-ups at the same moment
+        }
 
         return BuildAuthResponse(user); // log the user in right after registering
     }

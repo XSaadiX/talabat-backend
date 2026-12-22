@@ -1,13 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useNotification } from "../context/NotificationContext";
 import { placeOrder } from "../api/orders";
+import { getMenu, getRestaurant } from "../api/restaurants";
 import OrderSummary from "../components/OrderSummary";
 import { formatPrice } from "../utils/format";
 
 export default function CheckoutPage() {
-  const { restaurant, items, subtotal, deliveryFee, total, clearCart } = useCart();
+  const { restaurant, items, subtotal, deliveryFee, total, clearCart, refreshPrices } = useCart();
   const { notify } = useNotification();
   const navigate = useNavigate();
 
@@ -15,6 +16,15 @@ export default function CheckoutPage() {
   const [fieldError, setFieldError] = useState("");
   const [serverError, setServerError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  // Prices may have changed since the items were added, so show the ones the API will charge
+  const restaurantId = restaurant?.restaurantId;
+  useEffect(() => {
+    if (!restaurantId) return;
+    Promise.all([getRestaurant(restaurantId), getMenu(restaurantId)])
+      .then(([current, menu]) => refreshPrices(current, menu))
+      .catch((err) => setServerError(err.message));
+  }, [restaurantId]);
 
   if (items.length === 0) return <Navigate to="/cart" replace />;
 

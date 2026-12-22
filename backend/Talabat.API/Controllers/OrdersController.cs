@@ -55,7 +55,6 @@ public class OrdersController : ControllerBase
 
     // PUT /api/orders/5/cancel
     [HttpPut("{id:int}/cancel")]
-    [HttpPost("{id:int}/cancel")]    // used by the customer frontend
     [Authorize(Roles = Roles.Customer)]
     public async Task<ActionResult<OrderDto>> CancelOrder(int id)
     {

@@ -70,7 +70,7 @@ public class ReviewService : IReviewService
         var average = await reviews.AverageAsync(r => (double?)r.Rating) ?? 0;
 
         var items = await reviews
-            .OrderByDescending(r => r.CreatedAt)
+            .OrderByDescending(r => r.CreatedAt).ThenByDescending(r => r.ReviewId)
             .Skip((query.Page - 1) * query.PageSize)
             .Take(query.PageSize)
             .Select(ReviewDto.Projection)

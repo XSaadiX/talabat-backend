@@ -48,7 +48,7 @@ export default function MyOrdersPage() {
   };
 
   const handleReviewed = (orderId, review) =>
-    setResult({ ...result, items: result.items.map((o) => (o.orderId === orderId ? { ...o, review } : o)) });
+    setResult((r) => ({ ...r, items: r.items.map((o) => (o.orderId === orderId ? { ...o, review } : o)) }));
 
   return (
     <div className="container narrow py-4">

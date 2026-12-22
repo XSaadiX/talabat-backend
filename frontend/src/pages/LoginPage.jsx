@@ -31,9 +31,11 @@ export default function LoginPage() {
     setBusy(true);
     try {
       const user = await login(form.email.trim(), form.password);
-      // Go back to the page that asked for the login, or to the user's own home page
-      const home = user.role === "Customer" ? "/" : "/admin";
-      navigate(location.state?.from?.pathname || home, { replace: true });
+      // Go back to the page that asked for the login, unless it belongs to another role
+      const isCustomer = user.role === "Customer";
+      const from = location.state?.from?.pathname || "";
+      const otherRole = isCustomer ? /^\/admin/ : /^\/(cart|checkout|my-orders)/;
+      navigate(from && !otherRole.test(from) ? from : isCustomer ? "/" : "/admin", { replace: true });
     } catch (err) {
       setErrors([err.message]);
       setBusy(false);

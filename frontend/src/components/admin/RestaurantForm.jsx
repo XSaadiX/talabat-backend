@@ -20,8 +20,8 @@ function validate(form) {
     errors.deliveryFee = "Delivery fee must be 0 or more";
 
   const minutes = Number(form.estimatedDeliveryMinutes);
-  if (!Number.isInteger(minutes) || minutes < 1 || minutes > 240)
-    errors.estimatedDeliveryMinutes = "Enter a whole number between 1 and 240";
+  if (!Number.isInteger(minutes) || minutes < 1 || minutes > 300)
+    errors.estimatedDeliveryMinutes = "Enter a whole number between 1 and 300";
 
   return errors;
 }

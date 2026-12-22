@@ -127,8 +127,7 @@ public class OrderService : IOrderService
         if (order.Status != OrderStatus.Pending)
             throw new BadRequestException("Only Pending orders can be cancelled.");
 
-        order.Status = OrderStatus.Cancelled;
-        await _db.SaveChangesAsync();
+        await ChangeStatusAsync(order, OrderStatus.Cancelled);
 
         return await LoadDtoAsync(orderId);
     }
@@ -145,10 +144,21 @@ public class OrderService : IOrderService
         if (!NextStatus.TryGetValue(order.Status, out var allowed) || allowed != newStatus)
             throw new BadRequestException($"Cannot change an order from {order.Status} to {newStatus}.");
 
-        order.Status = newStatus;
-        await _db.SaveChangesAsync();
+        await ChangeStatusAsync(order, newStatus);
 
         return await LoadDtoAsync(orderId);
+    }
+
+    // Updates only if the status is still the one we checked, so a customer cancelling and
+    // a restaurant accepting at the same moment cannot both succeed
+    private async Task ChangeStatusAsync(Order order, OrderStatus newStatus)
+    {
+        var changed = await _db.Orders
+            .Where(o => o.OrderId == order.OrderId && o.Status == order.Status)
+            .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, newStatus));
+
+        if (changed == 0)
+            throw new ConflictException("The order status has just changed. Refresh and try again.");
     }
 
     private async Task<OrderDto> LoadDtoAsync(int orderId)
@@ -166,7 +176,7 @@ public class OrderService : IOrderService
 
         var total = await orders.CountAsync();
         var items = await orders
-            .OrderByDescending(o => o.CreatedAt)
+            .OrderByDescending(o => o.CreatedAt).ThenByDescending(o => o.OrderId)
             .Skip((query.Page - 1) * query.PageSize)
             .Take(query.PageSize)
             .Select(OrderDto.Projection)

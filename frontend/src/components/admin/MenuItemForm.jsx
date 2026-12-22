@@ -26,7 +26,11 @@ function validate(form) {
 }
 
 export default function MenuItemForm({ menuItem, onSave, onCancel }) {
-  const [form, setForm] = useState(menuItem ? { ...EMPTY_FORM, ...menuItem } : EMPTY_FORM);
+  const [form, setForm] = useState(
+    menuItem
+      ? { ...menuItem, description: menuItem.description || "", imageUrl: menuItem.imageUrl || "" }
+      : EMPTY_FORM
+  );
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
 

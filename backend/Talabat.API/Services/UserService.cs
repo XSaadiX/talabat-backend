@@ -32,7 +32,7 @@ public class UserService : IUserService
 
         var total = await users.CountAsync();
         var items = await users
-            .OrderByDescending(u => u.CreatedAt)
+            .OrderByDescending(u => u.CreatedAt).ThenByDescending(u => u.UserId)
             .Skip((query.Page - 1) * query.PageSize)
             .Take(query.PageSize)
             .Select(u => UserDto.FromEntity(u))

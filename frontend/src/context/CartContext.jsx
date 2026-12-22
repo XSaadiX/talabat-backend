@@ -10,6 +10,7 @@ import { createContext, useContext, useEffect, useMemo, useReducer } from "react
 */
 
 const STORAGE_KEY = "cart";
+export const MAX_QUANTITY = 50; // same limit as the API
 const empty = { restaurant: null, items: [] };
 
 function reducer(state, action) {
@@ -24,7 +25,9 @@ function reducer(state, action) {
       const existing = base.items.find((i) => i.menuItemId === item.menuItemId);
       const items = existing
         ? base.items.map((i) =>
-            i.menuItemId === item.menuItemId ? { ...i, quantity: i.quantity + quantity } : i
+            i.menuItemId === item.menuItemId
+              ? { ...item, quantity: Math.min(MAX_QUANTITY, i.quantity + quantity) }
+              : i
           )
         : [...base.items, { ...item, quantity }];
       return { restaurant, items };
@@ -39,6 +42,15 @@ function reducer(state, action) {
     case "REMOVE": {
       const items = state.items.filter((i) => i.menuItemId !== action.payload);
       return items.length ? { ...state, items } : empty;
+    }
+    case "REFRESH": {
+      const { restaurant, menu } = action.payload;
+      if (state.restaurant?.restaurantId !== restaurant.restaurantId) return state;
+      const items = state.items.map((i) => {
+        const current = menu.find((m) => m.menuItemId === i.menuItemId);
+        return current ? { ...i, title: current.title, price: current.price } : i;
+      });
+      return { restaurant: { ...state.restaurant, deliveryFee: restaurant.deliveryFee }, items };
     }
     case "CLEAR":
       return empty;
@@ -77,6 +89,7 @@ export function CartProvider({ children }) {
     setQuantity: (menuItemId, quantity) =>
       dispatch({ type: "SET_QTY", payload: { menuItemId, quantity } }),
     removeItem: (menuItemId) => dispatch({ type: "REMOVE", payload: menuItemId }),
+    refreshPrices: (restaurant, menu) => dispatch({ type: "REFRESH", payload: { restaurant, menu } }),
     clearCart: () => dispatch({ type: "CLEAR" }),
   };
 

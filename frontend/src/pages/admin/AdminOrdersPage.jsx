@@ -30,24 +30,29 @@ export default function AdminOrdersPage() {
   const [updatingId, setUpdatingId] = useState(null);
 
   useEffect(() => {
+    let cancelled = false; // ignores an old answer after the page or filter changed
     const loadOrders = async (showSpinner) => {
       if (showSpinner) setLoading(true);
       try {
         const ordersData = await getOrders(page, PAGE_SIZE, statusFilter);
         const statsData = await getStats();
+        if (cancelled) return;
         setOrders(ordersData.items);
         setTotalCount(ordersData.totalCount);
         setStats(statsData);
       } catch (error) {
-        if (showSpinner) notify("error", error.message);
+        if (showSpinner && !cancelled) notify("error", error.message);
       } finally {
-        if (showSpinner) setLoading(false);
+        if (showSpinner && !cancelled) setLoading(false);
       }
     };
 
     loadOrders(true);
     const timer = setInterval(() => loadOrders(false), REFRESH_EVERY_MS);
-    return () => clearInterval(timer);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
   }, [page, statusFilter, notify]);
 
   const handleAdvance = async (order) => {
@@ -56,7 +61,8 @@ export default function AdminOrdersPage() {
     try {
       await updateOrderStatus(order.orderId, next);
       notify("success", `Order #${order.orderId} is now ${STATUS_LABELS[next]}`);
-      setOrders(orders.map((o) => (o.orderId === order.orderId ? { ...o, status: next } : o)));
+      setOrders((list) => list.map((o) => (o.orderId === order.orderId ? { ...o, status: next } : o)));
+      setStats(await getStats());
     } catch (error) {
       notify("error", error.message);
     } finally {
