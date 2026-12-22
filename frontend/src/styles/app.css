@@ -42,6 +42,8 @@
 }
 .form-check-input:checked { background-color: var(--brand); border-color: var(--brand); }
 
+.btn-link { --bs-btn-color: #c04000; --bs-btn-hover-color: #8c2e00; }
+
 .nav-pills { --bs-nav-pills-link-active-bg: var(--brand); }
 
 .navbar-dark { --bs-navbar-color: rgba(255, 255, 255, 0.9); }
