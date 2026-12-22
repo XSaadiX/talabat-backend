@@ -1,0 +1,15 @@
+:root {
+  --talabat-orange: #ff5a00;
+}
+.bg-talabat { background-color: var(--talabat-orange); }
+.btn-talabat { background-color: var(--talabat-orange); color: #fff; border: none; }
+.btn-talabat:hover { background-color: #d94c00; color: #fff; }
+.navbar .nav-link.active { font-weight: 700; text-decoration: underline; }
+
+.restaurant-emoji { font-size: 4rem; padding: 1rem 0; }
+.restaurant-card { transition: transform 150ms ease; }
+.restaurant-card:hover { transform: translateY(-4px); }
+
+.details-emoji { font-size: 4rem; }
+.menu-emoji { font-size: 2.2rem; }
+.menu-unavailable { opacity: 0.55; }
